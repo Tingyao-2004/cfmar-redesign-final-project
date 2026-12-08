@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海洋事務研究中心｜首頁重新設計</title>
+
+  <!-- Bootstrap 6.0.0-alpha.2（CSS） -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+  <!-- Animate.css（動畫） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- Google Fonts：中文 Noto Sans TC ＋ 英文 Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- 自己寫的樣式 -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<!--
+  中英切換說明：
+  有 data-i18n="名稱" 的元素，按下右上角 English 按鈕後，
+  會換成 script.js 裡 en 字典中同名稱的英文內容。
+-->
+<body>
+
+  <!-- ===================== 導覽列 ===================== -->
+  <header class="site-header" id="top">
+    <nav class="navbar lg:navbar-expand">
+      <div class="container">
+        <a class="navbar-brand brand" href="#top">
+          <!-- 自製 Logo：浪花圖示 -->
+          <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M8 28c4-4 8-4 12 0s8 4 12 0 6-3 8-1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M10 34c4-3 7-3 10 0s7 3 10 0 6-2 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".6" />
+            <path d="M24 8v12M19 14l5-6 5 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-text">
+            <strong data-i18n="brandName">海洋事務研究中心</strong>
+            <small data-i18n="brandSub">Center for Marine Affairs Studies</small>
+          </span>
+        </a>
+
+        <!-- 手機版：漢堡按鈕 -->
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+          aria-controls="navbarDrawer" aria-label="開啟選單">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <!-- 選單（手機版會變成側邊抽屜） -->
+        <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+          <div class="drawer-header">
+            <h5 class="drawer-title" id="navbarDrawerLabel" data-i18n="drawerTitle">選單</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="關閉"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav lg:ms-auto main-nav">
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" data-i18n="navNews">最新消息</button>
+                <div class="menu">
+                  <a class="menu-item" href="#news" data-i18n="menuNotice">中心公告</a>
+                  <a class="menu-item" href="#news" data-i18n="menuEvents">活動訊息</a>
+                  <a class="menu-item" href="#news" data-i18n="menuMedia">媒體報導</a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" data-i18n="navAbout">關於中心</button>
+                <div class="menu">
+                  <a class="menu-item" href="#about" data-i18n="menuIntro">中心簡介</a>
+                  <a class="menu-item" href="#about" data-i18n="menuMembers">組織成員</a>
+                  <a class="menu-item" href="#pillars" data-i18n="menuFocus">三大主軸</a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" data-i18n="navEvents">研討會與活動</button>
+                <div class="menu">
+                  <a class="menu-item" href="#gallery" data-i18n="menuConf">研討會</a>
+                  <a class="menu-item" href="#gallery" data-i18n="menuWorkshop">工作坊</a>
+                  <a class="menu-item" href="#gallery" data-i18n="menuOutreach">推廣活動</a>
+                  <hr class="menu-divider">
+                  <a class="menu-item" href="#videos" data-i18n="menuVideos">影音專區</a>
+                </div>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#" data-i18n="navDownload">下載專區</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="navContact">聯絡我們</a></li>
+              <!-- 中英切換按鈕 -->
+              <li class="nav-item"><button type="button" class="lang-btn" id="langToggle" aria-label="Switch to English">English</button></li>
+            </ul>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== 主視覺（背景影片） ===================== -->
+    <section class="hero">
+      <div class="hero-video" aria-hidden="true">
+        <iframe src="https://www.youtube.com/embed/e2Wpd3mLwVQ?autoplay=1&mute=1&loop=1&playlist=e2Wpd3mLwVQ&controls=0&modestbranding=1&rel=0&playsinline=1"
+          title="海洋影像背景" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow animate__animated animate__fadeInDown">NKUST · Marine Affairs</p>
+        <h1 class="hero-title animate__animated animate__fadeInUp" data-i18n="heroTitle">
+          守護藍色國土<br><span>培育海洋素養</span>
+        </h1>
+        <p class="hero-lead animate__animated animate__fadeInUp animate__delay-1s" data-i18n="heroLead">
+          從珊瑚礁保育、海域安全到海洋教育，<br class="d-none md:d-inline">我們連結學校、社區與國際夥伴，一起走向永續的海洋。
+        </p>
+        <div class="hero-actions animate__animated animate__zoomIn animate__delay-2s">
+          <a href="#about" class="btn-solid btn-ocean js-hover-anim" data-i18n="heroBtn1">認識中心</a>
+          <a href="#gallery" class="btn-outline btn-ghost js-hover-anim" data-i18n="heroBtn2">看活動花絮</a>
+        </div>
+      </div>
+
+      <a href="#news" class="scroll-hint" aria-label="往下捲動">
+        <span class="animate__animated animate__bounce animate__infinite animate__slow">⌄</span>
+      </a>
+
+      <!-- 會動的海浪 -->
+      <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+        </defs>
+        <g class="wave-layers">
+          <use href="#wave" x="48" y="0" />
+          <use href="#wave" x="48" y="3" />
+          <use href="#wave" x="48" y="5" />
+          <use href="#wave" x="48" y="7" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ===================== 最新消息 ===================== -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head" data-animate="fadeInUp">
+          <span class="section-tag">NEWS</span>
+          <h2 data-i18n="newsTitle">最新消息</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="lg:col-8">
+            <!-- 注意：日期是示意用的，請改成正確日期 -->
+            <ul class="news-list">
+              <li data-animate="fadeInLeft">
+                <time>2026.11.20</time>
+                <span class="badge theme-danger news-new animate__animated animate__heartBeat animate__infinite animate__slower">NEW</span>
+                <span class="badge badge-subtle theme-primary" data-i18n="tagEvent">活動</span>
+                <a href="https://cfmar.nkust.edu.tw/p/406-1051-109985,r1940.php?Lang=zh-tw" target="_blank" rel="noopener" data-i18n="news1">115年海洋無障礙「友愛共好」親海計畫</a>
+              </li>
+              <li data-animate="fadeInLeft" data-delay="1">
+                <time>2026.11.08</time>
+                <span class="badge badge-subtle theme-primary" data-i18n="tagTeach">教學</span>
+                <a href="#gallery" data-i18n="news2">2026藍海共學力：海洋科學序列教材（OSS）原民學校入校教學</a>
+              </li>
+              <li data-animate="fadeInLeft" data-delay="2">
+                <time>2026.10.25</time>
+                <span class="badge badge-subtle theme-success" data-i18n="tagIntl">國際</span>
+                <a href="#gallery" data-i18n="news3">亞洲 CoralWatch 珊瑚礁保育親善大使培訓工作坊</a>
+              </li>
+              <li data-animate="fadeInLeft" data-delay="3">
+                <time>2026.10.12</time>
+                <span class="badge badge-subtle theme-success" data-i18n="tagIntl">國際</span>
+                <a href="#gallery" data-i18n="news4">攜手越南海事大學，共探海洋永續與人才培育新契機</a>
+              </li>
+              <li data-animate="fadeInLeft" data-delay="4">
+                <time>2026.09.30</time>
+                <span class="badge badge-subtle theme-warning" data-i18n="tagTrain">培訓</span>
+                <a href="#gallery" data-i18n="news5">社教館與原民學校 OSS 推廣行動：種子講師培訓營</a>
+              </li>
+            </ul>
+            <a href="#" class="more-link" data-i18n="newsMore">看全部消息 →</a>
+          </div>
+
+          <div class="lg:col-4">
+            <article class="notice-card" data-animate="fadeInRight">
+              <span class="notice-icon animate__animated animate__swing animate__infinite animate__slower">📍</span>
+              <h3 data-i18n="noticeTitle">我們搬家了！</h3>
+              <p data-i18n="noticeText">海洋事務研究中心已遷至新址，誠摯歡迎您的蒞臨與指教。</p>
+              <p class="notice-addr" data-i18n="address">高雄市楠梓區卓越路 2-1 號<br>產業創新園區 A 棟 3 樓</p>
+              <a href="https://cfmar.nkust.edu.tw/p/406-1051-94237,r1940.php?Lang=zh-tw" target="_blank" rel="noopener"
+                class="btn-solid btn-coral btn-sm js-hover-anim" data-i18n="noticeBtn">查看公告</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 三大主軸 ===================== -->
+    <section class="section section-dark" id="pillars">
+      <div class="container">
+        <div class="section-head light" data-animate="fadeInUp">
+          <span class="section-tag">OUR FOCUS</span>
+          <h2 data-i18n="focusTitle">三大主軸</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="md:col-4" data-animate="fadeInUp">
+            <a href="#" class="pillar" style="--img:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg')">
+              <span class="pillar-no">01 / REEF</span>
+              <h3 data-i18n="reefTitle">珊瑚礁保育</h3>
+              <p data-i18n="reefText">推動 CoralWatch 珊瑚健康監測，培訓保育親善大使，守護海洋生態的熱帶雨林。</p>
+              <span class="pillar-more" data-i18n="learnMore">了解更多 →</span>
+            </a>
+          </div>
+          <div class="md:col-4" data-animate="fadeInUp" data-delay="1">
+            <a href="#" class="pillar" style="--img:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg')">
+              <span class="pillar-no">02 / SAFETY</span>
+              <h3 data-i18n="safetyTitle">海域安全教育</h3>
+              <p data-i18n="safetyText">從認識海況到自救技能，讓每個人都能安心親近海洋、享受海洋。</p>
+              <span class="pillar-more" data-i18n="learnMore">了解更多 →</span>
+            </a>
+          </div>
+          <div class="md:col-4" data-animate="fadeInUp" data-delay="2">
+            <a href="#" class="pillar" style="--img:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg')">
+              <span class="pillar-no">03 / LITERACY</span>
+              <h3 data-i18n="literacyTitle">海洋素養教育</h3>
+              <p data-i18n="literacyText">發展海洋科學序列教材（OSS），走入校園與社區，培育下一代的海洋公民。</p>
+              <span class="pillar-more" data-i18n="learnMore">了解更多 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 活動花絮（Bootstrap 輪播） ===================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head" data-animate="fadeInUp">
+          <span class="section-tag">GALLERY</span>
+          <h2 data-i18n="galleryTitle">活動花絮</h2>
+        </div>
+
+        <div id="activityCarousel" class="carousel carousel-overlay slide" data-bs-autoplay="true" data-animate="zoomIn">
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7754_6161230_00186.jpg" class="d-block w-100" alt="OSS 原民學校入校教學">
+              <div class="slide-caption"><span data-i18n="capOutreach">教學推廣</span><h3 data-i18n="slide1">2026藍海共學力　海洋科學序列教材（OSS）原民學校入校教學</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7859_8230468_46857.jpg" class="d-block w-100" alt="社區珊瑚保育展示">
+              <div class="slide-caption"><span data-i18n="capWorkshop">國際工作坊</span><h3 data-i18n="slide2">2026 亞洲 CoralWatch 親善大使培訓工作坊－社區珊瑚保育展示</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7326_5063804_00083.jpg" class="d-block w-100" alt="越南海事大學交流">
+              <div class="slide-caption"><span data-i18n="capExchange">國際交流</span><h3 data-i18n="slide3">攜手越南海事大學，共探海洋永續、學術交流與人才培育</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7295_9017398_98824.jpg" class="d-block w-100" alt="CoralWatch 基地課程工作坊">
+              <div class="slide-caption"><span data-i18n="capWorkshop">國際工作坊</span><h3 data-i18n="slide4">亞洲 CoralWatch 珊瑚礁保育親善大使基地課程發展國際工作坊</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7858_8343978_46875.jpg" class="d-block w-100" alt="發展思考設計">
+              <div class="slide-caption"><span data-i18n="capWorkshop">國際工作坊</span><h3 data-i18n="slide5">2026 亞洲 CoralWatch 親善大使培訓工作坊－發展思考設計</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7755_4126781_00282.jpg" class="d-block w-100" alt="種子講師培訓營">
+              <div class="slide-caption"><span data-i18n="capTraining">培訓</span><h3 data-i18n="slide6">社教館與原民學校 OSS 推廣行動：種子講師培訓營</h3></div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/randimg/mobileadv_7872_8534729_53407.png" class="d-block w-100" alt="種子教練模擬試教">
+              <div class="slide-caption"><span data-i18n="capTraining">培訓</span><h3 data-i18n="slide7">種子教練模擬試教</h3></div>
+            </div>
+          </div>
+
+          <div class="carousel-overlay-controls">
+            <div>
+              <button class="btn-icon btn-sm btn-subtle theme-secondary carousel-control-play-pause" type="button"
+                data-bs-target="#activityCarousel" aria-label="暫停" data-bs-pause-label="暫停" data-bs-play-label="播放">
+                <span class="carousel-icon-pause" aria-hidden="true"></span>
+                <span class="carousel-icon-play" aria-hidden="true"></span>
+              </button>
+              <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#activityCarousel" data-bs-slide="prev">
+                <span class="carousel-icon-prev" aria-hidden="true"></span>
+                <span class="visually-hidden" data-i18n="prev">上一張</span>
+              </button>
+              <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#activityCarousel" data-bs-slide="next">
+                <span class="carousel-icon-next" aria-hidden="true"></span>
+                <span class="visually-hidden" data-i18n="next">下一張</span>
+              </button>
+            </div>
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="1" aria-label="第 2 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="2" aria-label="第 3 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="3" aria-label="第 4 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="4" aria-label="第 5 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="5" aria-label="第 6 張"></button>
+              <button type="button" data-bs-target="#activityCarousel" data-bs-slide-to="6" aria-label="第 7 張"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 影音專區 ===================== -->
+    <section class="section section-sand" id="videos">
+      <div class="container">
+        <div class="section-head" data-animate="fadeInUp">
+          <span class="section-tag">VIDEOS</span>
+          <h2 data-i18n="videosTitle">影音專區</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="md:col-6" data-animate="fadeInUp">
+            <article class="video-card">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/JOFHMxAPk8A?rel=0" title="漁鄉．價值再造" loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="video-body">
+                <span class="video-tag" data-i18n="video1Tag">漁鄉．價值再造</span>
+                <h3 data-i18n="video1Title">挖掘職人精神</h3>
+                <p data-i18n="video1Text">跟著鏡頭跨越港灣，挖掘真實的漁村脈動與職人精神。</p>
+              </div>
+            </article>
+          </div>
+          <div class="md:col-6" data-animate="fadeInUp" data-delay="1">
+            <article class="video-card">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/_oPq6mskYrI?rel=0" title="產業．創新升級" loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="video-body">
+                <span class="video-tag" data-i18n="video2Tag">產業．創新升級</span>
+                <h3 data-i18n="video2Title">科技引航未來</h3>
+                <p data-i18n="video2Text">以科技為引航，開創藍色經濟的嶄新未來。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 關於中心（Bootstrap 手風琴） ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="lg:col-5" data-animate="fadeInLeft">
+            <span class="section-tag">ABOUT US</span>
+            <h2 class="about-title" data-i18n="aboutTitle">連結海洋、<br>連結人</h2>
+            <p class="about-lead" data-i18n="aboutLead">國立高雄科技大學海洋事務研究中心，以海洋保育、海域安全與海洋教育為核心，整合學術研究與在地行動，讓更多人認識海洋、愛護海洋。</p>
+          </div>
+
+          <div class="lg:col-7" data-animate="fadeInRight">
+            <div class="accordion about-accordion">
+              <details class="accordion-item" name="aboutAccordion" open>
+                <summary class="accordion-header">
+                  <span data-i18n="acc1Title">中心簡介</span>
+                  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body" data-i18n="acc1Text">
+                  中心致力於海洋事務相關研究與推廣，結合大學的研究能量，與政府、學校及社區合作，推動海洋保育與海洋教育。
+                </div>
+              </details>
+              <details class="accordion-item" name="aboutAccordion">
+                <summary class="accordion-header">
+                  <span data-i18n="acc2Title">教學推廣：海洋科學序列教材（OSS）</span>
+                  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body" data-i18n="acc2Text">
+                  透過「藍海共學力」計畫，將海洋科學序列教材帶進原民學校與社教館，並培訓種子講師，讓海洋教育走得更遠。
+                </div>
+              </details>
+              <details class="accordion-item" name="aboutAccordion">
+                <summary class="accordion-header">
+                  <span data-i18n="acc3Title">國際交流</span>
+                  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body" data-i18n="acc3Text">
+                  舉辦亞洲 CoralWatch 珊瑚礁保育親善大使工作坊，並與越南海事大學等海外夥伴合作，共同推動海洋永續與人才培育。
+                </div>
+              </details>
+              <details class="accordion-item" name="aboutAccordion">
+                <summary class="accordion-header">
+                  <span data-i18n="acc4Title">交通資訊</span>
+                  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body" data-i18n="acc4Text">
+                  地址：高雄市楠梓區卓越路 2-1 號 產業創新園區 A 棟 3 樓（國立高雄科技大學楠梓校區）。
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 頁尾 ===================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="lg:col-5">
+          <div class="footer-brand">
+            <strong data-i18n="footerName">海洋事務研究中心</strong>
+            <small>Center for Marine Affairs Studies, NKUST</small>
+          </div>
+          <p class="footer-slogan" data-i18n="footerSlogan">守護藍色國土，培育海洋素養。</p>
+        </div>
+        <div class="col-6 lg:col-3">
+          <h4 data-i18n="footerLinks">快速連結</h4>
+          <ul class="footer-links">
+            <li><a href="#news" data-i18n="navNews">最新消息</a></li>
+            <li><a href="#about" data-i18n="navAbout">關於中心</a></li>
+            <li><a href="#gallery" data-i18n="navEvents">研討會與活動</a></li>
+            <li><a href="#" data-i18n="navDownload">下載專區</a></li>
+          </ul>
+        </div>
+        <div class="col-6 lg:col-4">
+          <h4 data-i18n="navContact">聯絡我們</h4>
+          <ul class="footer-contact">
+            <li data-i18n="phone">電話：07-6011000 分機 31674</li>
+            <li data-i18n="footerAddress">地址：高雄市楠梓區卓越路 2-1 號<br>產業創新園區 A 棟 3 樓</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright" data-i18n="copyright">本頁為課程期末作業之首頁重新設計練習，非官方網站｜內容與照片著作權屬於國立高雄科技大學 海洋事務研究中心</p>
+    </div>
+  </footer>
+
+  <!-- 回到頂端 -->
+  <a href="#top" class="back-to-top" aria-label="回到頂端">↑</a>
+
+  <!-- Bootstrap 6.0.0-alpha.2（JS） -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  <!-- 自己寫的 JS -->
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+/* =========================================================
+   海洋事務研究中心｜首頁重新設計
+   配色：深海藍 + 海水青 + 珊瑚橘 + 沙灘米
+   ========================================================= */
+:root {
+  --navy: #061a33;
+  --deep: #0a3a66;
+  --ocean: #0f6fa8;
+  --aqua: #2ec4c6;
+  --coral: #ff6f59;
+  --sand: #f6f2ea;
+  --ink: #1b2a3a;
+  --muted: #5d6b7a;
+  --radius: 18px;
+  --font-zh: "Noto Sans TC", system-ui, sans-serif;
+  --font-en: "Outfit", "Noto Sans TC", sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--font-zh);
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.75;
+  overflow-x: clip;   /* 避免左右滑入的動畫撐出橫向捲軸 */
+}
+
+a { text-decoration: none; }
+img { max-width: 100%; }
+
+/* ---------- 導覽列 ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  transition: background .35s, box-shadow .35s, padding .35s;
+  padding: 14px 0;
+}
+.site-header .navbar { padding: 0; background: transparent; }
+
+/* 捲動後：導覽列變成實色並縮小（script.js 會加上 .scrolled） */
+.site-header.scrolled {
+  background: rgba(6, 26, 51, .92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+  padding: 6px 0;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+.brand:hover { color: #fff; }
+.brand-icon { width: 44px; height: 44px; color: var(--aqua); flex-shrink: 0; transition: transform .6s; }
+.brand:hover .brand-icon { transform: rotate(-20deg); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 1.2rem; font-weight: 900; letter-spacing: .08em; }
+.brand-text small { font-family: var(--font-en); font-size: .72rem; opacity: .75; letter-spacing: .04em; }
+
+.navbar-toggler { color: #fff; border-color: rgba(255,255,255,.4); }
+.navbar-toggler-icon { filter: invert(1); }
+
+.lang-btn {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: .85rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--aqua);
+  color: var(--aqua);
+  background: transparent;
+  cursor: pointer;
+  min-width: 86px;
+  margin-top: 12px;
+  transition: background .25s, color .25s;
+}
+.lang-btn:hover { background: var(--aqua); color: var(--navy); }
+
+/* 手機抽屜裡的選單 */
+.main-nav .nav-link { font-weight: 500; }
+@media (max-width: 1023.98px) {
+  .drawer-title { font-weight: 900; color: var(--deep); }
+  .main-nav .nav-link {
+    font-size: 1.1rem;
+    padding: 14px 4px;
+    border-bottom: 1px solid #e6edf3;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .main-nav, .main-nav .nav-item { width: 100%; align-items: stretch; }
+  .main-nav .nav-link:hover { color: var(--ocean); }
+}
+.menu { border-radius: 12px; box-shadow: 0 12px 30px rgba(6, 26, 51, .18); }
+.menu-item:hover { background: rgba(46, 196, 198, .15); color: var(--deep); }
+
+/* 電腦版（Bootstrap 6 的 lg = 1024px 以上） */
+@media (min-width: 1024px) {
+  .main-nav { align-items: center; gap: 4px; }
+  .main-nav .nav-link {
+    color: #fff;
+    position: relative;
+    padding: 8px 14px;
+  }
+  .main-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: 2px;
+    height: 2px;
+    background: var(--aqua);
+    transform: scaleX(0);
+    transition: transform .3s;
+  }
+  .main-nav .nav-link:hover,
+  .main-nav .nav-link[aria-expanded="true"] { color: var(--aqua); }
+  .main-nav .nav-link:hover::after { transform: scaleX(1); }
+  .lang-btn { margin: 0 0 0 10px; }
+}
+
+/* ---------- 主視覺 ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(160deg, var(--navy), var(--deep) 55%, var(--ocean));
+}
+
+/* YouTube 背景影片：鋪滿畫面 */
+.hero-video { position: absolute; inset: 0; pointer-events: none; }
+.hero-video iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100vw; height: 56.25vw;          /* 16:9 */
+  min-height: 100%; min-width: 177.78vh;
+  transform: translate(-50%, -50%) scale(1.15);
+  border: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6,26,51,.85) 0%, rgba(6,26,51,.45) 55%, rgba(6,26,51,.1) 100%),
+    linear-gradient(180deg, rgba(6,26,51,.6) 0%, rgba(6,26,51,.2) 45%, rgba(10,58,102,.85) 100%);
+}
+
+.hero-content { position: relative; z-index: 2; padding-top: 90px; padding-bottom: 140px; }
+.hero-eyebrow {
+  font-family: var(--font-en);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  font-weight: 600;
+  font-size: .9rem;
+  margin-bottom: .75rem;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 4px 24px rgba(0,0,0,.3);
+}
+.hero-title span {
+  background: linear-gradient(90deg, var(--aqua), #8ff0e0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-lead { font-size: clamp(1rem, 2vw, 1.15rem); opacity: .9; max-width: 640px; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 自訂按鈕顏色（疊在 Bootstrap 6 的 btn-solid / btn-outline 上） */
+.btn-ocean, .btn-ghost, .btn-coral {
+  border-radius: 999px;
+  padding: .75rem 1.8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.btn-ocean { background: var(--aqua); color: var(--navy); border: 0; }
+.btn-ocean:hover { background: #5fdcd8; color: var(--navy); box-shadow: 0 10px 28px rgba(46,196,198,.45); }
+.btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.7); background: transparent; }
+.btn-ghost:hover { background: #fff; color: var(--navy); }
+.btn-coral { background: var(--coral); color: #fff; border: 0; padding: .55rem 1.4rem; }
+.btn-coral:hover { background: #ff8a77; color: #fff; }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%; bottom: 70px;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: #fff;
+  font-size: 2rem;
+  opacity: .8;
+}
+
+/* 會動的海浪 */
+.waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: 90px; z-index: 2; }
+.wave-layers > use { animation: wave-move 22s cubic-bezier(.55,.5,.45,.5) infinite; }
+.wave-layers > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s;  fill: rgba(255,255,255,.55); }
+.wave-layers > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; fill: rgba(255,255,255,.35); }
+.wave-layers > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; fill: rgba(255,255,255,.2); }
+.wave-layers > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; fill: #fff; }
+@keyframes wave-move {
+  0%   { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
+}
+
+/* ---------- 共用區塊 ---------- */
+.section { padding: 96px 0; position: relative; }
+.section-dark { background: var(--navy); color: #fff; }
+.section-sand { background: var(--sand); }
+
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: .1em; margin: 0; }
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .35em;
+  color: var(--ocean);
+  margin-bottom: .5rem;
+}
+.section-head.light .section-tag { color: var(--aqua); }
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 48px; height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--aqua), var(--coral));
+}
+
+/* 捲動到才出現：先隱藏，script.js 會加上 Animate.css 的 class */
+[data-animate] { opacity: 0; }
+[data-animate].animate__animated { opacity: 1; }
+
+/* ---------- 最新消息 ---------- */
+.news-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+.news-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border-bottom: 1px dashed #d5dde6;
+  transition: background .25s, padding-left .25s;
+}
+.news-list li:hover { background: #f1f8fb; padding-left: 16px; }
+.news-list time { font-family: var(--font-en); color: var(--muted); font-size: .9rem; min-width: 92px; }
+.news-list a { color: var(--ink); font-weight: 500; flex: 1 1 280px; }
+.news-list a:hover { color: var(--ocean); }
+.news-new { display: inline-block; }
+.more-link { font-weight: 700; color: var(--ocean); }
+.more-link:hover { color: var(--coral); }
+
+.notice-card {
+  height: 100%;
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(46,196,198,.45), transparent 45%),
+    linear-gradient(150deg, var(--deep), var(--navy));
+  box-shadow: 0 18px 40px rgba(6,26,51,.25);
+}
+.notice-icon { display: inline-block; font-size: 2.2rem; }
+.notice-card h3 { font-weight: 900; margin: .5rem 0; }
+.notice-card p { opacity: .9; }
+.notice-addr { font-size: .9rem; border-left: 3px solid var(--aqua); padding-left: 12px; }
+
+/* ---------- 三大主軸 ---------- */
+.pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  padding: 28px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  background: var(--deep);
+}
+.pillar::before {                       /* 背景照片 */
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--img) center / cover no-repeat;
+  z-index: -2;
+  transition: transform .8s ease;
+}
+.pillar::after {                        /* 漸層遮罩 */
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6,26,51,.05) 20%, rgba(6,26,51,.92) 85%);
+  z-index: -1;
+  transition: background .4s;
+}
+.pillar:hover { color: #fff; }
+.pillar:hover::before { transform: scale(1.1); }
+.pillar:hover::after { background: linear-gradient(180deg, rgba(15,111,168,.35) 0%, rgba(6,26,51,.95) 80%); }
+.pillar-no { font-family: var(--font-en); font-weight: 800; letter-spacing: .2em; color: var(--aqua); font-size: .85rem; }
+.pillar h3 { font-size: 1.6rem; font-weight: 900; margin: .3rem 0 .6rem; }
+.pillar p { font-size: .95rem; opacity: .88; margin-bottom: 0; max-height: 0; overflow: hidden; transition: max-height .5s ease, margin .5s; }
+.pillar:hover p, .pillar:focus p { max-height: 140px; margin-bottom: .8rem; }
+.pillar-more { font-weight: 700; color: var(--coral); }
+
+/* 觸控裝置沒有 hover，直接顯示說明文字 */
+@media (hover: none) {
+  .pillar p { max-height: none; margin-bottom: .8rem; }
+}
+
+/* ---------- 活動花絮輪播 ---------- */
+#activityCarousel .carousel-inner { border-radius: var(--radius); box-shadow: 0 20px 50px rgba(6,26,51,.2); }
+#activityCarousel .carousel-item { position: relative; }
+#activityCarousel .carousel-item img {
+  height: clamp(260px, 52vw, 560px);
+  object-fit: cover;
+}
+.slide-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 80px 32px 72px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(6,26,51,.88));
+}
+.slide-caption span {
+  display: inline-block;
+  font-size: .8rem;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--coral);
+  margin-bottom: 8px;
+}
+.slide-caption h3 { font-size: clamp(1.05rem, 2.4vw, 1.6rem); font-weight: 700; margin: 0; max-width: 780px; }
+
+/* ---------- 影音專區 ---------- */
+.video-card {
+  height: 100%;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(6,26,51,.08);
+  transition: transform .35s, box-shadow .35s;
+}
+.video-card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(6,26,51,.16); }
+.video-frame { aspect-ratio: 16 / 9; background: var(--navy); }
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-body { padding: 24px 26px 28px; }
+.video-tag { font-size: .85rem; font-weight: 700; color: var(--ocean); letter-spacing: .1em; }
+.video-body h3 { font-weight: 900; font-size: 1.4rem; margin: .3rem 0; }
+.video-body p { color: var(--muted); margin: 0; }
+
+/* ---------- 關於中心 ---------- */
+.about-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.3; letter-spacing: .08em; margin: .2rem 0 1.2rem; }
+.about-lead { color: var(--muted); font-size: 1.05rem; }
+
+.about-accordion .accordion-item {
+  border: 0;
+  border-radius: 14px !important;
+  margin-bottom: 12px;
+  background: var(--sand);
+  overflow: hidden;
+}
+.about-accordion .accordion-header { font-weight: 700; padding: 18px 22px; cursor: pointer; }
+.about-accordion .accordion-item[open] { background: #e8f6f7; }
+.about-accordion .accordion-item[open] .accordion-header { color: var(--deep); }
+.about-accordion .accordion-body { padding: 0 22px 20px; color: var(--muted); }
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.8);
+  padding: 72px 0 28px;
+  position: relative;
+}
+.site-footer::before {                  /* 頂部彩色線條 */
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--aqua), var(--ocean), var(--coral));
+}
+.footer-brand { display: flex; flex-direction: column; }
+.footer-brand strong { color: #fff; font-size: 1.4rem; font-weight: 900; letter-spacing: .1em; }
+.footer-brand small { font-family: var(--font-en); opacity: .6; }
+.footer-slogan { margin-top: 12px; color: var(--aqua); }
+.site-footer h4 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+.footer-links, .footer-contact { list-style: none; padding: 0; margin: 0; font-size: .95rem; }
+.footer-links li, .footer-contact li { margin-bottom: 8px; }
+.footer-links a { color: rgba(255,255,255,.8); transition: color .2s, padding-left .2s; }
+.footer-links a:hover { color: var(--aqua); padding-left: 6px; }
+.copyright {
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: .82rem;
+  opacity: .6;
+  text-align: center;
+}
+
+/* ---------- 回到頂端 ---------- */
+.back-to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(255,111,89,.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+  z-index: 999;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { color: #fff; }
+
+/* ---------- RWD：平板 ---------- */
+@media (max-width: 1023.98px) {
+  .brand-text strong { font-size: 1.05rem; }
+  .section { padding: 72px 0; }
+  .notice-card { margin-top: 8px; }
+}
+
+/* ---------- RWD：手機、小平板（768px 以下）不播背景影片，改用照片 ---------- */
+@media (max-width: 767.98px) {
+  .hero-video { display: none; }
+  .hero {
+    background:
+      linear-gradient(160deg, rgba(6,26,51,.4), rgba(10,58,102,.4)),
+      url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg') center / cover no-repeat,
+      var(--navy);
+  }
+}
+
+/* ---------- RWD：手機 ---------- */
+@media (max-width: 575.98px) {
+  .brand-icon { width: 36px; height: 36px; }
+  .brand-text small { display: none; }
+  .hero-content { padding-bottom: 120px; }
+  .hero-actions a { flex: 1 1 100%; text-align: center; }
+  .waves { height: 50px; }
+  .scroll-hint { bottom: 46px; }
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 32px; }
+  .news-list time { min-width: auto; }
+  .pillar { min-height: 340px; }
+  .slide-caption { padding: 60px 18px 64px; }
+}
+
+/* ---------- 英文版的字體調整（html lang="en" 時套用） ---------- */
+html[lang="en"] body { font-family: var(--font-en); }
+html[lang="en"] .brand-text strong { letter-spacing: .02em; }
+html[lang="en"] .hero-title { letter-spacing: 0; font-size: clamp(2.1rem, 5.6vw, 4.4rem); line-height: 1.12; }
+html[lang="en"] .section-head h2,
+html[lang="en"] .about-title,
+html[lang="en"] .footer-brand strong { letter-spacing: .02em; }
+html[lang="en"] .news-list a { font-weight: 400; }
+@media (max-width: 1279.98px) {
+  html[lang="en"] .brand-text small { display: none; }  /* 英文校名太長，較窄的畫面先隱藏 */
+}
+
+/* 使用者關閉動畫時，直接顯示內容 */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] { opacity: 1; }
+  .wave-layers > use { animation: none; }
+}
