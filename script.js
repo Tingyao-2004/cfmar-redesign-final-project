@@ -156,7 +156,7 @@ const en = {
   footerLinks: 'Quick Links',
   phone: 'Tel: +886-7-6011000 ext. 31674',
   footerAddress: 'Address: 3F, Building A, Industrial Innovation Park,<br>No. 2-1, Zhuoyue Rd., Nanzi Dist., Kaohsiung',
-  copyright: 'This page is a homepage redesign made as a course final project, not the official website | Content and photos © Center for Marine Affairs Studies, National Kaohsiung University of Science and Technology',
+  copyright: '© Center for Marine Affairs Studies, National Kaohsiung University of Science and Technology | Final Project: Homepage Redesign',
 };
 
 const i18nItems = document.querySelectorAll('[data-i18n]');
